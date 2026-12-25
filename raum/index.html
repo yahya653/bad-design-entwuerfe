@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>A.L Bad Design – Der Raum</title>
+<meta name="claude:search" content="Website-Entwurf für ein Badsanierungs-Unternehmen mit begehbarem 3D-Badezimmer. Besucher wählen Fliesen, Armaturen, Möbel, Ausstattung und Tageszeit direkt im Raum, die Farben der Seite folgen der Auswahl. Die Konfiguration wird in die Kontaktanfrage übernommen. 3D-Badplaner, Badkonfigurator.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#106c8a;--deep2:#0c566f;--ink:#fff;--soft:#dcf1f5;--metal:#acbd3f;--onmetal:#261c14;--wall:#3097a4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.6 Amiko,system-ui,sans-serif;overflow-x:clip;transition:background-color .9s}
+h1,h2,.marke{font-family:"Playfair Display",Georgia,serif;font-weight:600;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2rem,4.3vw,3.7rem)}h2{font-size:clamp(1.9rem,3.2vw,2.9rem)}
+p{margin:0;max-width:34em}a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--metal);outline-offset:3px}
+#stage{position:fixed;inset:0;background:var(--wall) center/cover no-repeat url(bad.jpg)}
+#stage canvas{filter:contrast(1.1) saturate(1.05);width:100%;height:100%;display:block;opacity:0;transition:opacity 1s;touch-action:pan-y}
+#stage.an canvas{opacity:1}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:14px clamp(16px,3vw,44px);background:var(--deep);transition:background-color .9s}
+.marke{font-size:1.45rem;text-decoration:none;margin-right:auto;white-space:nowrap}header .marke{display:flex;align-items:center;gap:10px;background:#fff;color:#1aa3dc;font:400 1.3rem/1 Verdana,Geneva,sans-serif;border-radius:26px;padding:4px 20px 4px 4px}header .marke svg{width:42px;height:42px}
+header a:not(.marke){text-decoration:none;font-weight:600;font-size:.98rem;min-height:44px;display:flex;align-items:center}
+header a:not(.marke):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--metal)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:4px;background:var(--metal);color:var(--onmetal)!important;font-weight:700;text-decoration:none!important;transition:background-color .6s,filter .2s}
+.knopf:hover{filter:brightness(1.1)}header .knopf{min-height:44px;padding:6px 18px}
+main{position:relative;pointer-events:none}main>*>*{pointer-events:auto}
+#raum{height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.kopf{background:var(--deep);padding:84px clamp(16px,3vw,44px) 24px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px 48px;align-items:end;transition:background-color .9s}
+.kopf p{color:var(--soft)}
+.dock{background:var(--deep);padding:10px clamp(16px,3vw,44px) 16px;transition:background-color .9s}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -8px}
+.tabs button{flex:none;background:none;border:0;padding:8px 12px;min-height:44px;color:var(--soft);font-weight:600;border-bottom:3px solid transparent}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--metal)}
+.wahl{display:flex;gap:10px;align-items:center;min-height:76px;overflow-x:auto;padding:6px 3px;scrollbar-width:thin}
+.wahl button{flex:none;display:flex;align-items:center;gap:12px;background:var(--deep2);border:2px solid transparent;border-radius:40px;padding:5px 20px 5px 6px;min-height:56px;font-weight:600;transition:background-color .9s}
+.wahl button[aria-pressed=true]{border-color:var(--metal)}
+.wahl i{width:42px;height:42px;border-radius:50%;flex:none;background-size:cover;box-shadow:inset 0 0 0 1px #0003}
+.zeit{display:grid;grid-template-columns:auto minmax(120px,520px) auto;gap:18px;align-items:center;width:100%;font-weight:600}
+input[type=range]{accent-color:var(--metal);width:100%;height:44px;margin:0}
+.punkt{position:fixed;z-index:3;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:none;padding:0;pointer-events:auto;transition:opacity .3s}
+.punkt::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px #fff5,0 2px 10px #0006;transition:transform .2s}
+.punkt:hover::before,.punkt[data-an]::before{background:var(--metal);transform:scale(1.2)}
+.punkt span{position:absolute;left:50%;top:-30px;translate:-50% 0;background:var(--deep);color:var(--ink);padding:3px 12px;border-radius:4px;white-space:nowrap;font-size:.9rem;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.punkt:hover span,.punkt:focus-visible span{opacity:1}
+.tafel{width:min(48%,760px);min-height:100svh;background:var(--deep);padding:120px clamp(24px,4.4vw,76px) 90px;display:flex;flex-direction:column;justify-content:center;gap:26px;transition:background-color .9s;pointer-events:auto}
+.tafel p{color:var(--soft)}
+dl{margin:0;display:grid;gap:0}
+dl>div{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+dt{font-family:"Playfair Display",serif;font-size:1.35rem;line-height:1.25}dd{margin:6px 0 0;color:var(--soft)}
+#anfrage{scroll-margin-top:0}
+form{display:grid;gap:22px}
+fieldset{border:0;padding:0;margin:0}legend,label.l{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt label{position:relative}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:46px;padding:6px 18px;border-radius:4px;background:var(--deep2);transition:background-color .3s}
+.opt :checked+span{background:var(--metal);color:var(--onmetal);font-weight:700}.opt :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.feld{width:100%;min-height:52px;padding:12px 14px;background:var(--ink);color:#261c14;border:0;border-radius:4px;font-size:16px}
+textarea.feld{min-height:96px;resize:vertical}
+.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{color:#ffe1a8;font-weight:700;font-size:.95rem;margin-top:6px}.f:empty{display:none}
+.karte{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;background:var(--deep2);border-radius:4px;overflow:hidden;align-items:center;transition:background-color .9s}
+.karte img{width:100%;height:100%;min-height:150px;object-fit:cover;display:block}.karte div{padding:16px 16px 16px 0}.karte strong{font-family:"Playfair Display",serif;font-weight:400;font-size:1.25rem;display:block;margin-bottom:4px}
+.karte p{font-size:.98rem;line-height:1.5}.klein{font-size:.92rem}
+#fertig{display:grid;gap:18px}#fertig[hidden]{display:none}
+pre{white-space:pre-wrap;font:inherit;background:var(--deep2);padding:18px;border-radius:4px;margin:0;overflow-wrap:anywhere}
+.reihe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.leise{background:none;border:0;text-decoration:underline;text-underline-offset:5px;min-height:44px;padding:0 6px;font-weight:600}
+footer{position:relative;background:#3097a4;color:#06222b;padding:56px clamp(16px,4.4vw,76px);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;transition:background-color .6s}
+footer .marke{font-size:2rem;white-space:normal}footer a{font-weight:700;display:inline-block;padding:4px 0}footer p{line-height:1.7}
+@media(max-width:860px){
+ body{font-size:16px}header{gap:14px;padding:8px 16px}header a.n{display:none!important}
+ .kopf{grid-template-columns:1fr;padding:70px 16px 14px;gap:8px}.kopf p{font-size:.98rem;line-height:1.45}
+ .dock{padding-bottom:12px}.wahl{min-height:68px}
+ .tafel{width:100%;min-height:0;margin-top:52svh;padding:44px 20px 52px}
+ .zwei{grid-template-columns:1fr}.karte{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:14px}
+ footer{grid-template-columns:1fr;gap:22px}.zeit{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" aria-label="Interaktives 3D-Badezimmer. Alle Optionen sind auch über die Leiste darunter bedienbar." role="img"></canvas></div>
+<header><a class="marke" href="#raum" aria-label="AL Bad Design, nach oben"><svg viewBox="0 0 46 46" aria-hidden="true"><defs><radialGradient id="lg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#2f6fd6"/><stop offset=".55" stop-color="#123f9c"/><stop offset="1" stop-color="#0a2466"/></radialGradient></defs><circle cx="23" cy="23" r="23" fill="url(#lg)"/><g fill="#7fd3f7" opacity=".85"><circle cx="34" cy="9.500" r="2.200"/><circle cx="12" cy="37" r="2.600"/><circle cx="38" cy="33" r="1.600"/><circle cx="9" cy="12" r="1.500"/><circle cx="20" cy="6" r="1.100"/><circle cx="26" cy="39" r="1.300"/></g><text x="23" y="30" text-anchor="middle" font-family="Verdana,sans-serif" font-size="18" fill="#fff">AL</text></svg>Bad Design</a><a class="n" href="#raum">Bad gestalten</a><a class="n" href="#leistung">Leistung</a><a class="n" href="tel:+491721028780">0172 1028780</a><a class="knopf" href="#anfrage">Anfrage</a></header>
+<main>
+ <section id="raum">
+  <div class="kopf"><h1>Ihr individuelles Wohlfühlbad. Schon heute begehbar.</h1><p>Tippen Sie auf Wand, Armatur oder Möbel und gestalten Sie den Raum. Ihre Auswahl kommt mit in die Anfrage.</p></div>
+  <div class="dock"><div class="tabs" role="tablist" aria-label="Was möchten Sie ändern?"></div><div class="wahl" id="wahl" role="tabpanel"></div></div>
+ </section>
+ <section class="tafel" id="leistung">
+  <h2>Alle Gewerke aus einer Hand. Mit einem Ansprechpartner.</h2>
+  <p>Wir organisieren jeden Handwerker, den Ihr Bad braucht. Sie verhandeln nicht, telefonieren nicht hinterher und kennen den Preis vorher.</p>
+  <dl><div><dt>Festpreis</dt><dd>Ein Preis für alle Gewerke, vereinbart vor Beginn.</dd></div><div><dt>Solide Planung</dt><dd>Erfahrene Handwerker und ein klarer Ablauf ersparen Ihnen lange Wartezeiten.</dd></div><div><dt>Kurzfristige Termine</dt><dd>Flexible Arbeitszeiten, vom Standardfall bis zum Sonderauftrag. Auch in der Küche.</dd></div></dl>
+ </section>
+ <section class="tafel" id="material">
+  <h2>Was Sie hier sehen, fassen Sie im Showroom an.</h2>
+  <p>Wir nehmen uns Zeit und beraten Sie gern in den Ausstellungen unserer Kooperationshändler. Dort vergleichen Sie Fliesen, Armaturen und Oberflächen in echt.</p>
+  <p>Ob schlicht, edel oder modern: Wir verbauen hochwertige Materialien und geben Ihnen eine Qualitätsgarantie auf unsere Produkte.</p>
+  <a class="knopf" style="justify-self:start;align-self:start" href="#raum">Zurück in den Raum</a>
+ </section>
+ <section class="tafel" id="anfrage">
+  <h2>Diesen Raum besprechen</h2>
+  <div class="karte"><img id="bild" alt="Ihr gestaltetes Bad" src="bad.jpg"><div><strong>Ihre Auswahl</strong><p id="liste"></p><a class="klein" href="#raum">Auswahl ändern</a></div></div>
+  <form id="form" novalidate>
+   <fieldset><legend>Was haben Sie vor?</legend><div class="opt" id="vorhaben"></div></fieldset>
+   <div><label class="l" for="qm">Wie groß ist der Raum? <output id="qmo">etwa 8 m²</output></label><input type="range" id="qm" min="2" max="30" value="8"></div>
+   <fieldset><legend>Wann soll es losgehen?</legend><div class="opt" id="wann"></div></fieldset>
+   <div><label class="l" for="name">Ihr Name</label><input class="feld" id="name" autocomplete="name"><div class="f" id="f1" role="alert"></div></div>
+   <div><div class="zwei"><div><label class="l" for="tel">Telefon</label><input class="feld" id="tel" type="tel" autocomplete="tel"></div><div><label class="l" for="mail">E-Mail</label><input class="feld" id="mail" type="email" autocomplete="email"></div></div><div class="f" id="f2" role="alert"></div></div>
+   <div><label class="l" for="text">Was sollten wir noch wissen? (optional)</label><textarea class="feld" id="text"></textarea></div>
+   <div class="reihe"><button class="knopf">Anfrage zusammenstellen</button><span class="klein">Eins genügt: Telefon oder E-Mail.</span></div>
+  </form>
+  <div id="fertig" hidden tabindex="-1"><h2>Ihre Anfrage ist fertig</h2><p>In diesem Entwurf wird noch nichts automatisch verschickt. Senden Sie den Text per E-Mail oder kopieren Sie ihn.</p><pre id="aus"></pre><div class="reihe"><a class="knopf" id="ml">Per E-Mail senden</a><button class="leise" id="kop">Text kopieren</button><button class="leise" id="zur">Bearbeiten</button></div><p class="klein">An bad.design@arcor.de, oder rufen Sie an: 0172 1028780, Montag bis Freitag 7 bis 17 Uhr.</p></div>
+ </section>
+</main>
+<footer><div><div class="marke">A.L Bad Design GmbH</div><p>Ihr individuelles Wohlfühlbad</p></div><p>Blaubeurer Weg 15<br>71229 Leonberg<br>Montag bis Freitag, 7 bis 17 Uhr</p><p><a href="tel:+491721028780">0172 1028780</a><br><a href="mailto:bad.design@arcor.de">bad.design@arcor.de</a><br><span class="klein">HRB 745737, Handwerkskammer Stuttgart</span></p></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+// Oberfläche: funktioniert auch ohne WebGL
+const $=s=>document.querySelector(s);
+const THEMES={petrol:['#106c8a','#0c566f','#dcf1f5','#3097a4'],aqua:['#1b7683','#135d68','#dcf4f6','#a9dbe0'],tief:['#0c2f6e','#154390','#d5e4fb','#106c8a'],bronze:['#261c14','#40312a','#e8ddd2','#6b5a4c'],kreide:['#0d5870','#0a465a','#dcf1f5','#e9e8e3']};
+const O={
+ color:{t:'Fliesenfarbe',o:{petrol:['Petrol','#3097a4'],aqua:['Aqua','#a9dbe0'],tief:['Tiefblau','#106c8a'],bronze:['Bronzebraun','linear-gradient(120deg,#4b3b30,#8a7361 50%,#5b493c)'],kreide:['Kreideweiß','#e9e8e3']}},
+ format:{t:'Fliesenformat',o:{zellige:['Zellige 10 × 10','repeating-linear-gradient(0deg,#0004 0 1px,#0000 1px 10px),repeating-linear-gradient(90deg,#0004 0 1px,#0000 1px 10px),var(--wall)'],stab:['Stäbchen 4 × 20','repeating-linear-gradient(90deg,#0005 0 1px,#0000 1px 6px),var(--wall)'],gross:['Großformat 120 × 60','linear-gradient(0deg,#0000 49%,#0005 49% 51%,#0000 51%),var(--wall)']}},
+ metal:{t:'Armaturen',o:{messing:['Messing gebürstet','linear-gradient(120deg,#8f6528,#e9c98a 45%,#a97c38)'],stahl:['Edelstahl','linear-gradient(120deg,#83898d,#f2f4f5 45%,#9aa0a3)'],schwarz:['Schwarz matt','linear-gradient(120deg,#111,#444 45%,#1b1b1c)']}},
+ wood:{t:'Möbel',o:{eiche:['Eiche hell','repeating-linear-gradient(90deg,#b98f5c 0 3px,#d3ab78 3px 7px)'],nuss:['Nussbaum','repeating-linear-gradient(90deg,#5f3a24 0 3px,#7c4f33 3px 7px)'],lack:['Lack weiß','#f3f1ec']}},
+ setup:{t:'Wanne oder Dusche',o:{beides:['Wanne und Dusche',''],wanne:['Nur Wanne',''],dusche:['Nur Dusche','']}},
+ time:{t:'Tageszeit'}
+};
+let cfg={color:'petrol',format:'gross',metal:'stahl',wood:'eiche',setup:'beides',time:.25},tab='color';
+try{const s=JSON.parse(localStorage.getItem('raum-cfg2')||'{}');for(const k in cfg)if(k==='time'?s[k]>=0&&s[k]<=1:O[k].o[s[k]])cfg[k]=s[k]}catch{}
+const listeners=[];
+function theme(){const t=THEMES[cfg.color],r=document.documentElement.style;['--deep','--deep2','--soft','--wall'].forEach((n,i)=>r.setProperty(n,t[i]))}
+const tage=()=>cfg.time<.35?'Morgenlicht':cfg.time<.72?'Abendsonne':'Nacht';
+const liste=()=>[['Fliesen',O.color.o[cfg.color][0]+', '+O.format.o[cfg.format][0]],['Armaturen',O.metal.o[cfg.metal][0]],['Möbel',O.wood.o[cfg.wood][0]],['Ausstattung',O.setup.o[cfg.setup][0]]];
+function draw(){
+ $('.tabs').innerHTML=Object.entries(O).map(([k,v])=>`<button role="tab" id="t-${k}" aria-controls="wahl" aria-selected="${k===tab}" tabindex="${k===tab?0:-1}" data-t="${k}">${v.t}</button>`).join('');
+ $('#wahl').setAttribute('aria-labelledby','t-'+tab);
+ $('#wahl').innerHTML=tab==='time'?`<label class="zeit" for="zeit"><span>Morgen</span><input type="range" id="zeit" min="0" max="100" value="${cfg.time*100}" aria-label="Tageszeit"><span>Nacht</span></label>`:Object.entries(O[tab].o).map(([k,[n,b]])=>`<button data-o="${k}" aria-pressed="${cfg[tab]===k}"${b?'':' style="padding-left:20px"'}>${b?`<i style="background:${b}"></i>`:''}${n}</button>`).join('');
+ $('#liste').innerHTML=liste().map(l=>l[1]).join('<br>');theme();
+}
+function set(k,v){const old={...cfg};cfg[k]=v;try{localStorage.setItem('raum-cfg2',JSON.stringify(cfg))}catch{};listeners.forEach(f=>f(k,old));}
+function openTab(t,f){tab=t;draw();const b=$('#t-'+t);b.scrollIntoView({block:'nearest',inline:'center'});if(f)b.focus()}
+$('.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)openTab(b.dataset.t,1)};
+$('.tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=Object.keys(O);openTab(k[(k.indexOf(tab)+d+k.length)%k.length],1)}};
+$('#wahl').onclick=e=>{const b=e.target.closest('[data-o]');if(b){set(tab,b.dataset.o);const o=b.dataset.o;draw();$(`#wahl [data-o=${o}]`).focus({preventScroll:true})}};
+$('#wahl').oninput=e=>{if(e.target.id==='zeit')set('time',e.target.value/100)};
+draw();
+// Anfrage
+const radios=(id,a)=>$('#'+id).innerHTML=a.map((t,i)=>`<label><input type="radio" name="${id}" id="${id}${i}" value="${t}"${i?'':' checked'}><span>${t}</span></label>`).join('');
+radios('vorhaben',['Komplettes Bad','Teilsanierung','Gäste-WC','Küche']);radios('wann',['Möglichst bald','In 3 bis 6 Monaten','Ich plane erst']);
+$('#qm').oninput=e=>$('#qmo').textContent='etwa '+e.target.value+' m²';
+$('#form').onsubmit=e=>{e.preventDefault();const v=i=>$('#'+i).value.trim(),m=v('mail');
+ $('#f1').textContent=v('name')?'':'Bitte tragen Sie Ihren Namen ein.';
+ $('#f2').textContent=m&&!/^\S+@\S+\.\S+$/.test(m)?'Diese E-Mail-Adresse ist unvollständig, zum Beispiel name@anbieter.de.':m||v('tel')?'':'Bitte geben Sie Telefon oder E-Mail an, damit wir antworten können.';
+ if($('#f1').textContent)return $('#name').focus();if($('#f2').textContent)return $(m?'#mail':'#tel').focus();
+ const r=n=>$(`[name=${n}]:checked`).value,t=['Guten Tag, ich möchte diesen Raum mit Ihnen besprechen.','','Vorhaben: '+r('vorhaben')+', etwa '+v('qm')+' m²','Beginn: '+r('wann'),...liste().map(l=>l.join(': ')),...(v('text')?['',v('text')]:[]),'','Name: '+v('name'),...(v('tel')?['Telefon: '+v('tel')]:[]),...(m?['E-Mail: '+m]:[])].join('\n');
+ $('#aus').textContent=t;$('#ml').href='mailto:bad.design@arcor.de?subject='+encodeURIComponent('Badanfrage: '+r('vorhaben'))+'&body='+encodeURIComponent(t);
+ $('#form').hidden=true;$('#form').style.display='none';$('#fertig').hidden=false;$('#fertig').focus({preventScroll:true});$('#fertig').scrollIntoView({block:'center'})};
+$('#zur').onclick=()=>{$('#form').hidden=false;$('#form').style.display='';$('#fertig').hidden=true};
+$('#kop').onclick=async e=>{try{await navigator.clipboard.writeText($('#aus').textContent);e.target.textContent='Kopiert'}catch{getSelection().selectAllChildren($('#aus'));e.target.textContent='Text ist markiert'}};
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { Sammler, raumLicht } from './licht.js';
+import { createBath, COLORS, tileMaps } from './bad.js';
+const ruhe=matchMedia('(prefers-reduced-motion: reduce)'),cv=$('#c');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+r.toneMapping=THREE.AgXToneMapping;r.toneMappingExposure=1.12;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;
+RectAreaLightUniformsLib.init();
+const s=new THREE.Scene(),b=createBath(),cam=new THREE.PerspectiveCamera(50,1,.05,40);s.add(b.group);
+const licht=raumLicht(b),samm=new Sammler(r,innerWidth<=860?72:128);let neuBild=1,bereit=0;
+// Spiegel mit echter Reflexion
+const sp=new Reflector(new THREE.CircleGeometry(.47,96),{textureWidth:1024,textureHeight:1024,multisample:4,clipBias:.003,color:'#838787'});sp.position.copy(b.parts.mir.position);b.parts.mir.visible=false;b.parts.van.add(sp);
+// Farbwelle: neue Fliesenfarbe breitet sich über die Wand aus
+const U={uOld:{value:new THREE.Color()},uR:{value:99},uC:{value:new THREE.Vector3(-.1,1.2,-1.7)}};
+b.M.tile.onBeforeCompile=q=>{Object.assign(q.uniforms,U);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(position,1.)).xyz;');
+ q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform vec3 uOld,uC;uniform float uR;').replace('#include <map_fragment>','#include <map_fragment>\nfloat wv=smoothstep(uR-.35,uR,distance(vWP,uC));diffuseColor.rgb*=mix(vec3(1.),uOld/max(diffuse,vec3(.001)),wv);')};
+// Reflexionen und indirektes Licht aus dem Raum selbst
+const pm=new THREE.PMREMGenerator(r),cube=new THREE.WebGLCubeRenderTarget(128,{type:THREE.HalfFloatType}),cc=new THREE.CubeCamera(.1,20,cube);cc.position.set(.1,1.35,.4);let env;
+function umgebung(){licht.modus(false);r.shadowMap.needsUpdate=true;sp.visible=false;s.environment=null;const h=new THREE.HemisphereLight('#fff','#b8a894',.9);s.add(h);cc.update(r,s);s.remove(h);const n=pm.fromCubemap(cube.texture);s.environment=n.texture;s.environmentIntensity=.85;env?.dispose();env=n;sp.visible=true;dirty=2}
+let dirty=2,W=1,H=1,MAX=Math.min(devicePixelRatio||1,1.75),dpr=MAX,wave=0,envT=0;
+// Kamerafahrt: je Abschnitt eine Einstellung
+const V=(...a)=>new THREE.Vector3(...a),KF=[{p:V(.35,1.5,2.85),t:V(-.2,1.02,-1.2),f:46,h:66},{p:V(-.75,1.5,1.5),t:V(1.35,1.12,-1.75),f:52,h:52},{p:V(.75,1.32,.35),t:V(-.3,1.02,-1.75),f:46,h:46},{p:V(1.35,1.4,1.75),t:V(-1.45,.78,-.25),f:50,h:52}],secs=['#raum','#leistung','#material','#anfrage'].map(q=>$(q));
+const KD={p:V(-1.0,1.45,1.9),t:V(1.2,1.1,-1.6),f:50,h:50},kam=i=>i===3&&cfg.setup==='dusche'?KD:i===1&&cfg.setup==='wanne'?KF[3]:KF[i];
+const mob=()=>innerWidth<=860;let heroR=[0,0,1,1];
+function mass(){scharf=0;W=$("#stage").clientWidth;H=$('#stage').clientHeight;r.setPixelRatio(dpr);r.setSize(W,H,false);const k=$('.kopf').offsetHeight,d=$('.dock').offsetHeight,h=$('#raum').offsetHeight;heroR=[0,k,W,h-d-k];dirty=2}
+const rect=i=>i===0?heroR:mob()?[0,56,W,H*.52]:[Math.min(W*.48,760),62,W-Math.min(W*.48,760),H-62];
+const st={yaw:0,pit:0,ty:0,tp:0,k:0};
+function kf(){ // Position zwischen zwei Abschnitten
+ const y=scrollY,o=secs.map((e,i)=>i?e.offsetTop-(mob()?H*.52:0):0);let i=0;while(i<o.length-1&&y>=o[i+1])i++;if(i===o.length-1)return i;
+ const span=Math.min(H*.9,o[i+1]-o[i]),t=Math.max(0,(y-(o[i+1]-span))/span);return i+t*t*(3-2*t)}
+function stell(){
+ const i=Math.min(3,Math.floor(st.k)),j=Math.min(3,i+1),t=st.k-i,a=kam(i),c=kam(j),R=rect(i).map((v,n)=>v+(rect(j)[n]-v)*t),p=a.p.clone().lerp(c.p,t),g=a.t.clone().lerp(c.t,t),d=g.sub(p),e=new THREE.Spherical().setFromVector3(d);
+ e.theta-=st.yaw;e.phi=THREE.MathUtils.clamp(e.phi+st.pit,1.1,2.1);cam.position.copy(p);cam.lookAt(p.clone().add(V().setFromSpherical(e)));
+ const f=a.f+(c.f-a.f)*t,h=a.h+(c.h-a.h)*t,tan=x=>Math.tan(x*Math.PI/360),v=Math.min(tan(78),Math.max(tan(f)*.8,Math.min(tan(h)*R[3]/R[2],tan(f)*1.45)));
+ cam.fov=Math.min(125,Math.atan(v*H/R[3])*360/Math.PI);cam.aspect=W/H;cam.setViewOffset(W,H,W/2-(R[0]+R[2]/2),H/2-(R[1]+R[3]/2),W,H);cam.updateMatrixWorld();
+}
+// Punkte im Raum
+const PT=[['color',V(-1.45,1.75,-1.69),'Fliesen'],['metal',V(-.12,1.1,-1.5),'Armaturen'],['wood',V(-.45,.62,-1.22),'Möbel'],['setup',V(-1.05,.5,.3),'Wanne'],['setup',V(1.52,1.45,-1.6),'Dusche']];
+const pts=PT.map(([t,,n])=>{const e=document.createElement('button');e.className='punkt';e.innerHTML=`<span>${n}</span>`;e.setAttribute('aria-label',n+' ändern');e.onclick=()=>openTab(t);$('#raum').append(e);return e});
+const q=V();function punkte(){const an=st.k<.08&&scrollY<40;PT.forEach(([t,p,n],i)=>{q.copy(p).project(cam);const x=(q.x*.5+.5)*W,y=(.5-q.y*.5)*H,ok=an&&q.z<1&&x>24&&x<W-24&&y>heroR[1]+30&&y<heroR[1]+heroR[3]-26&&!(n==='Wanne'&&cfg.setup==='dusche')&&!(n==='Dusche'&&cfg.setup==='wanne');pts[i].style.cssText=`transform:translate(${x}px,${y}px);opacity:${ok?1:0};visibility:${ok?'visible':'hidden'}`;pts[i].toggleAttribute('data-an',t===tab)})}
+// Klick direkt auf Gegenstände, Ziehen zum Umsehen
+const ray=new THREE.Raycaster();let dn=null;
+function hit(e){ray.setFromCamera(new THREE.Vector2(e.clientX/W*2-1,1-e.clientY/H*2),cam);const h=ray.intersectObject(b.group,true).find(h=>h.object.visible&&h.object.material!==b.M.glass);if(!h)return null;let o=h.object;if(o.material===b.M.metal)return['metal',h.point];if(o.material===b.M.wood)return['wood',h.point];if(o.material===b.M.tile)return['color',h.point];while(o){if(o.name==='wanne'||o.name==='dusche')return['setup',h.point];o=o.parent}return null}
+cv.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,yaw:st.ty,pit:st.tp,m:0}};
+addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.m=Math.max(dn.m,Math.hypot(dx,dy));st.ty=THREE.MathUtils.clamp(dn.yaw+dx*.0022,-.55,.55);if(e.pointerType==='mouse')st.tp=THREE.MathUtils.clamp(dn.pit-dy*.0016,-.2,.2)});
+addEventListener('pointerup',e=>{if(dn&&dn.m<6&&e.target===cv){const h=hit(e);if(h){if(h[0]==='color')U.uC.value.copy(h[1]);openTab(h[0])}}dn=null});addEventListener('pointercancel',()=>dn=null);
+cv.onpointermove=e=>{if(!dn&&e.pointerType==='mouse')cv.style.cursor=hit(e)?'pointer':'grab'};
+listeners.push((k,old)=>{licht.modus(false);b.apply(cfg);neuBild=1;if(k==='color'){U.uOld.value.set(COLORS[old.color].tile).multiplyScalar(1.12);wave=ruhe.matches?0:1;U.uR.value=wave?0:99}r.shadowMap.needsUpdate=true;dirty=2;clearTimeout(envT);envT=setTimeout(umgebung,k==='time'?90:wave?1300:30);foto()});
+let fT;function foto(){clearTimeout(fT);fT=setTimeout(()=>{licht.modus(false);r.shadowMap.needsUpdate=true; // Bild des gestalteten Raums für die Anfrage
+ const k=st.k,y=st.yaw,p=st.pit,R=heroR,w=W,h=H;const C=new THREE.PerspectiveCamera(56,1.25,.05,40);C.position.copy(KF[0].p);C.lookAt(KF[0].t);r.setPixelRatio(1);r.setSize(560,448,false);r.render(s,C);const u=cv.toDataURL('image/jpeg',.85);$('#bild').src=u;r.setPixelRatio(dpr);r.setSize(w,h,false);r.render(s,cam);dirty=2},700)}
+function fotoFertig(){const g=cv.width/W,[x,y,w,h]=heroR.map(v=>v*g),B=Math.min(w,h*1.25),H2=B/1.25,o=document.createElement('canvas');o.width=700;o.height=560;const c2=o.getContext('2d');c2.filter='contrast(1.1) saturate(1.05)';c2.drawImage(cv,x+(w-B)/2,y+(h-H2)/2,B,H2,0,0,700,560);$('#bild').src=o.toDataURL('image/jpeg',.88)}
+let last=0,slow=0,busy=0,scharf=0,ruhT=0;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);if(busy&&t-last>45&&t-last<250)slow++;else slow=Math.max(0,slow-1);last=t;if(slow>14&&dpr>.8){dpr=Math.max(.8,dpr*.8);slow=0;mass()}
+ const k=kf(),e=ruhe.matches?1:1-Math.exp(-dt*7);const d=Math.abs(k-st.k)+Math.abs(st.ty-st.yaw)+Math.abs(st.tp-st.pit);
+ if(d>1e-4){st.k+=(k-st.k)*e;st.yaw+=(st.ty-st.yaw)*e;st.pit+=(st.tp-st.pit)*e;dirty=Math.max(dirty,1)}else st.k=k;
+ if(wave){U.uR.value+=dt*3.6;dirty=1;if(U.uR.value>6.5){wave=0;U.uR.value=99}}
+ const sicht=scrollY<$('footer').offsetTop;busy=dirty>0&&sicht;if(dirty&&sicht){if(scharf){scharf=0;r.setPixelRatio(dpr);r.setSize(W,H,false)}if(licht.an){licht.modus(false);r.shadowMap.needsUpdate=true}samm.n=0;ruhT=t;stell();r.render(s,cam);punkte();dirty--}
+ else if(sicht&&bereit&&!dn&&t-ruhT>320&&!(scharf&&samm.fertig)){ // in Ruhe: volle Schärfe und Fotolicht
+  if(!scharf){scharf=1;const g=Math.min(MAX,Math.sqrt(2.6e6/(W*H)));r.setPixelRatio(g);r.setSize(W,H,false);stell();samm.start(()=>r.render(s,cam));licht.modus(true)}
+  probe();if(samm.fertig&&neuBild&&st.k<.02){neuBild=0;fotoFertig()}}
+}
+function probe(){licht.stichprobe();r.shadowMap.needsUpdate=true;stell();samm.zittern(cam);samm.sample(()=>r.render(s,cam));samm.zeig()}
+addEventListener('resize',mass);addEventListener('scroll',()=>dirty=Math.max(dirty,1),{passive:true});document.querySelector('.tabs').addEventListener('click',()=>dirty=2);new ResizeObserver(mass).observe($('.kopf'));
+b.apply(cfg);mass();umgebung();stell();r.render(s,cam);punkte();$('#stage').classList.add('an');foto();requestAnimationFrame(frame);
+// Shader für das Fotolicht im Hintergrund übersetzen, damit nichts stockt
+setTimeout(()=>{licht.modus(true);r.setRenderTarget(samm.roh);const w=r.compileAsync(s,cam);r.setRenderTarget(null);licht.modus(false);w.then(()=>bereit=1,()=>bereit=1)},300);
+for(const [i,f] of ['zellige','stab','gross'].entries())setTimeout(()=>tileMaps(f),1500+i*700);
+window.__raum={licht,samm,ruhig:n=>{dirty=0;scharf=1;stell();samm.start(()=>{r.shadowMap.needsUpdate=true;r.render(s,cam)});licht.modus(true);for(let i=0;i<n;i++)probe()},r,s,cam,st,b,stell,punkte,mass,KF};
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

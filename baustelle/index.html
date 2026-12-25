@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>A.L Bad Design – Die Baustelle</title>
+<meta name="claude:search" content="Website-Entwurf für ein Badsanierungs-Unternehmen in Türkis, Petrol und Limette. Beim Scrollen wird ein altes 3D-Bad Gewerk für Gewerk abgebaut und neu aufgebaut. Dazu ein Grundriss-Planer zum Verschieben von Wanne, Dusche und WC sowie eine Rückruf-Anfrage mit Wunschtermin. Scroll-Animation, Badplaner.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--gelb:#2abfd3;--ink:#0a3444;--rot:#acbd3f;--petrol:#106c8a;--w:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--gelb);color:var(--ink);font:500 17px/1.55 Archivo,"Arial",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-stretch:118%;font-weight:850;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.1vw,4.1rem)}h2{font-size:clamp(2rem,4.3vw,3.9rem)}.schritt h2{font-size:clamp(1.8rem,3.5vw,3.5rem)}h3{font-size:1.4rem;letter-spacing:-.01em;line-height:1.15}
+p{margin:0;max-width:34em}a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #0a2a5c;outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;background:var(--rot);color:#261c14;font-weight:750;text-decoration:none;font-size:1.05rem}.b:hover{background:#c0d152}
+header{position:fixed;z-index:6;inset:0 0 auto;display:flex;align-items:stretch;background:var(--petrol);color:#fff;min-height:60px}
+header>a{display:flex;align-items:center;padding:0 22px;text-decoration:none;font-weight:650}header>a:hover{background:#0c566f}header .m,header .m:hover{margin-right:auto;margin-left:clamp(0px,1.8vw,32px);background:#fff;color:#1aa3dc;font:400 1.25rem/1 Verdana,Geneva,sans-serif;gap:10px;padding:0 22px 0 8px}header .m svg{width:44px;height:44px;flex:none}header .b,header .b:hover{min-height:60px;font-size:1rem}header .b:hover{background:#c0d152}
+#bau{height:760vh;position:relative}
+#fest{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
+#c{filter:contrast(1.14) saturate(1.2);position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.schritte{position:absolute;left:clamp(16px,3.4vw,52px);top:60px;bottom:110px;width:min(35%,540px);display:grid;align-items:center;pointer-events:none}
+.schritt{grid-area:1/1;display:grid;gap:18px;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .28s,transform .35s,visibility .28s}
+.schritt.vor{transform:translateY(-26px)}.schritt.an{opacity:1;visibility:visible;transform:none;pointer-events:auto}.schritt p{font-size:1.15rem}.schritt .b{justify-self:start}
+.leiste{position:absolute;left:0;right:0;bottom:0;background:var(--w);display:flex;min-height:96px}
+.zahl{display:flex;align-items:center;gap:14px;padding:12px clamp(14px,2vw,30px);font-weight:650;line-height:1.2;flex:none}.zahl:first-child{padding-left:clamp(16px,3.4vw,52px)}.zahl b{font-stretch:118%;font-weight:850;font-size:3.1rem;line-height:1;min-width:1.05em;text-align:center;font-variant-numeric:tabular-nums}.zahl.eins{background:var(--petrol);color:#fff}
+.gew{flex:1;display:flex}.gew button{flex:1;border:0;background:none;font-weight:650;font-size:.95rem;position:relative;padding:8px 4px;min-height:48px}.gew button::before{content:"";position:absolute;left:0;right:3px;top:0;height:8px;background:#d5dddd}.gew button::after{content:"";position:absolute;left:0;right:3px;top:0;height:8px;background:var(--petrol);transform-origin:0 0;transform:scaleX(var(--f,0))}.gew button:hover{background:#eef3f2}.gew [aria-current=step]{font-weight:850}
+#warum{background:var(--w);padding:clamp(76px,9vw,140px) clamp(16px,3.4vw,52px);display:grid;gap:clamp(40px,5vw,72px)}
+.bilder{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px}.bilder img{width:100%;height:clamp(220px,38vw,620px);object-fit:cover;display:block}.vier{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.vier div{padding:28px;display:grid;gap:12px;align-content:end;min-height:250px}
+.vier div:nth-child(1){grid-column:span 7;background:var(--petrol);color:#fff}.vier div:nth-child(2){grid-column:span 5;background:var(--gelb)}.vier div:nth-child(3){grid-column:span 5;background:#e6ebc4}.vier div:nth-child(4){grid-column:span 7;background:#d9f2f6}.vier div:nth-child(1),.vier div:nth-child(3){background-size:cover;background-position:center}.vier h3{font-size:clamp(1.5rem,2.4vw,2.2rem)}
+#plan{background:var(--ink);color:#fff;padding:clamp(76px,9vw,140px) clamp(16px,3.4vw,52px);display:grid;gap:40px}
+#plan .kopf{display:grid;gap:16px}#plan .kopf p{color:#cfe9ef;font-size:1.1rem}
+.zwei{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.brett{display:grid;gap:14px;position:sticky;top:84px}.brett svg{width:100%;display:block;background:#0f4a60;touch-action:none;user-select:none}
+.brett text{font-family:Archivo,sans-serif;font-weight:700;pointer-events:none}.ding{cursor:grab}.ding:focus{outline:none}.ding .r{fill:#fff;stroke:#0a3444;stroke-width:.02}.ding .k{fill:none;stroke:#0a3444;stroke-width:.018}.ding:focus-visible .r,.ding.an .r{stroke:var(--rot);stroke-width:.06}.ding.eng .r{fill:#ffb3a3;stroke:#d9321b;stroke-width:.05}
+.griff{fill:var(--rot);cursor:nwse-resize}.griff:focus{outline:none}.griff:focus-visible{stroke:#fff;stroke-width:.06}
+.wz{display:flex;flex-wrap:wrap;gap:8px}.wz button,.opt span{border:0;background:#0f4a60;color:#fff;min-height:46px;padding:8px 16px;font-weight:650;display:flex;align-items:center}.wz button:hover{background:#17627d}.wz button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;font-weight:650;align-items:baseline}.info b{font-stretch:118%;font-weight:850;font-size:2.1rem}.hin{color:#ffb9ab;min-height:1.5em}
+form{display:grid;gap:26px}fieldset{border:0;margin:0;padding:0}legend,.l{font-weight:750;font-size:1.1rem;padding:0;margin-bottom:10px;display:block}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt.tage{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.opt.zeiten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.opt label{position:relative;display:block}.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.tage span{flex-direction:column;justify-content:center;line-height:1.15;padding:10px 2px;min-height:76px}.tage b{font-stretch:118%;font-weight:850;font-size:1.5rem}.zeiten span{justify-content:center;padding:8px 2px}
+.opt :checked+span{background:var(--rot);color:#261c14}.opt :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.feld{width:100%;min-height:54px;border:0;background:#fff;color:var(--ink);padding:12px 14px;font-size:16px;font-weight:550}textarea.feld{min-height:92px;resize:vertical}
+.f{color:#ffb9ab;font-weight:700;margin-top:6px}.f:empty{display:none}.reihe{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.leise{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:5px;min-height:46px;padding:0;font-weight:650}
+#fertig[hidden],#form[hidden]{display:none}#fertig{display:grid;gap:20px}pre{white-space:pre-wrap;font:inherit;background:#fff;color:var(--ink);padding:24px;margin:0;overflow-wrap:anywhere}
+footer{padding:clamp(56px,7vw,100px) clamp(16px,3.4vw,52px) 40px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:36px;font-weight:600}footer a.g{font-stretch:118%;font-weight:850;font-size:clamp(1.9rem,4vw,4.2rem);white-space:nowrap;letter-spacing:-.03em;text-decoration:none;line-height:1.05;display:block}footer a.g:hover{color:#fff}footer small{grid-column:1/-1;font-size:.92rem}
+@media(max-width:860px){
+ body{font-size:16px}header>a{padding:0 14px}header a.n{display:none}h1{font-size:2.05rem}
+ .schritte{width:auto;right:16px;top:auto;bottom:104px;height:37%;align-items:end}.schritt{gap:10px}.schritt p{font-size:1rem;line-height:1.42}.schritt h2{font-size:1.8rem}.schritt .b{min-height:48px}
+ .leiste{min-height:88px;flex-wrap:wrap}.gew{order:-1;flex:0 0 100%;height:12px}.gew button{font-size:0;padding:0;min-height:0}.gew button::before,.gew button::after{height:12px}.zahl{flex:1;padding:8px 12px!important;font-size:.92rem;gap:10px}.zahl b{font-size:2.3rem}
+ .bilder{grid-template-columns:minmax(0,1fr)}.bilder img{height:60vw}.vier div{grid-column:1/-1!important;min-height:0;padding:24px}.zwei,footer{grid-template-columns:minmax(0,1fr)}.brett{position:static}
+ .opt.zeiten{grid-template-columns:repeat(2,minmax(0,1fr))}.tage span{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.schritt{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<header><a class="m" href="#bau" aria-label="AL Bad Design, nach oben"><svg viewBox="0 0 46 46" aria-hidden="true"><defs><radialGradient id="lg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#2f6fd6"/><stop offset=".55" stop-color="#123f9c"/><stop offset="1" stop-color="#0a2466"/></radialGradient></defs><circle cx="23" cy="23" r="23" fill="url(#lg)"/><g fill="#7fd3f7" opacity=".85"><circle cx="34" cy="9.500" r="2.200"/><circle cx="12" cy="37" r="2.600"/><circle cx="38" cy="33" r="1.600"/><circle cx="9" cy="12" r="1.500"/><circle cx="20" cy="6" r="1.100"/><circle cx="26" cy="39" r="1.300"/></g><text x="23" y="30" text-anchor="middle" font-family="Verdana,sans-serif" font-size="18" fill="#fff">AL</text></svg>Bad Design</a><a class="n" href="#warum">Vorteile</a><a class="n" href="tel:+491721028780">0172 1028780</a><a class="b" href="#plan">Rückruf</a></header>
+<section id="bau"><div id="fest"><canvas id="c" role="img" aria-label="3D-Baustelle: Ein altes Bad wird Schritt für Schritt zum neuen Bad umgebaut."></canvas><div class="schritte" id="schritte"></div>
+ <div class="leiste"><div class="zahl"><b id="n">0</b><span>Gewerke<br>im Einsatz</span></div><div class="zahl eins"><b>1</b><span>Ansprechpartner<br>für Sie</span></div><nav class="gew" id="gew" aria-label="Bauschritte"></nav></div></div></section>
+<section id="warum"><h2>Sie haben einen Beruf. Bauleitung ist unserer.</h2><div class="bilder"><img src="bad-bronze.jpg" alt="Fertiges Bad mit bronzebraunen Großformatfliesen, freistehender Wanne und Messingarmaturen" loading="lazy" width="1800" height="1192"><img src="detail-wanne.jpg" alt="Nahaufnahme: freistehende Wanne mit Standarmatur und grünem Handtuch" loading="lazy" width="1400" height="930"></div><div class="vier"><div><h3>Ein Festpreis für alle Gewerke</h3><p>Wir organisieren und verhandeln, Sie bekommen einen Preis. Den kennen Sie, bevor es losgeht.</p></div><div><h3>Kurzfristige Termine</h3><p>Flexible Arbeitszeiten und eine solide Planung statt langer Wartezeiten.</p></div><div><h3>Beratung im Showroom</h3><p>Gern beraten wir Sie bei unseren Kooperationshändlern, direkt an den Materialien.</p></div><div><h3>Qualitätsgarantie, im Bad wie in der Küche</h3><p>Hochwertige Materialien und erfahrene Handwerker, vom Standardfall bis zum Sonderauftrag.</p></div></div></section>
+<section id="plan"><div class="kopf"><h2>Zeigen Sie uns Ihren Raum</h2><p>Ziehen Sie den grünen Punkt auf Ihre Raumgröße und schieben Sie alles an seinen Platz. Dann wählen Sie, wann wir anrufen sollen.</p></div>
+ <div class="zwei"><div class="brett"><svg id="svg" viewBox="-.55 -.5 5.6 4.6" role="group" aria-label="Grundriss-Planer"></svg><div class="info"><span><b id="qm"></b></span><span id="mass"></span></div><div class="wz" id="wz" role="group" aria-label="Einrichtung ein- und ausblenden"></div><p class="hin" id="hin" role="status"></p></div>
+ <div><form id="form" novalidate>
+  <fieldset><legend>An welchem Tag passt ein Anruf?</legend><div class="opt tage" id="tage"></div></fieldset>
+  <fieldset><legend>Um welche Zeit?</legend><div class="opt zeiten" id="zeiten"></div></fieldset>
+  <div><label class="l" for="name">Name</label><input class="feld" id="name" autocomplete="name"><div class="f" id="f1" role="alert"></div></div>
+  <div><label class="l" for="tel">Telefonnummer</label><input class="feld" id="tel" type="tel" autocomplete="tel"><div class="f" id="f2" role="alert"></div></div>
+  <div><label class="l" for="text">Worum geht es? (optional)</label><textarea class="feld" id="text"></textarea></div>
+  <div><button class="b">Rückruf anfragen</button></div></form>
+  <div id="fertig" hidden tabindex="-1"><h3>Ihre Rückruf-Anfrage ist fertig</h3><p>In diesem Entwurf wird noch nichts automatisch verschickt. Senden Sie den Text per E-Mail oder kopieren Sie ihn. Der Termin gilt, sobald wir ihn bestätigen.</p><pre id="aus"></pre><div class="reihe"><a class="b" id="ml">Per E-Mail senden</a><button class="leise" id="kop">Text kopieren</button><button class="leise" id="zur">Bearbeiten</button></div><p>An bad.design@arcor.de</p></div></div></div></section>
+<footer><a class="g" href="tel:+491721028780">0172 1028780</a><p>A.L Bad Design GmbH<br>Blaubeurer Weg 15<br>71229 Leonberg</p><p><a href="mailto:bad.design@arcor.de">bad.design@arcor.de</a><br>Montag bis Freitag<br>7 bis 17 Uhr</p><small>HRB 745737, Handwerkskammer Stuttgart</small></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+const $=s=>document.querySelector(s),ruhe=matchMedia('(prefers-reduced-motion: reduce)'),mob=()=>innerWidth<=860;
+/* ---------- Schritte ---------- */
+const S=[['','Altes Bad raus, neues Bad rein. Sie sprechen nur mit einem.','Scrollen Sie durch Ihre Baustelle: Sechs Etappen, alle aus einer Hand und zum Festpreis.',0],
+['Abbruch','Das alte Bad kommt raus','Fliesen, Wanne und WC werden ausgebaut, bis nur noch das Mauerwerk steht.',1],
+['Sanitär','Neue Leitungen für Wasser und Abwasser','Jetzt wird festgelegt, wo Dusche, Wanne und Waschtisch später stehen.',2],
+['Elektro','Licht und Steckdosen an der richtigen Stelle','Kabel kommen in die Wand, solange sie offen ist.',3],
+['Putz','Glatte Wände, dichter Boden','Putz und Estrich schließen die Leitungen ein. Die Abdichtung schützt den Duschbereich.',4],
+['Fliesen','Fliese für Fliese bekommt Ihr Bad sein Gesicht','Format und Farbe haben Sie vorher ausgesucht, zum Beispiel im Showroom.',5],
+['Montage','Wanne, Dusche und Möbel ziehen ein','Alles wird angeschlossen und geprüft.',6],
+['Fertig','Licht an, Tür zu, Wasser marsch','Zum vereinbarten Festpreis, mit Qualitätsgarantie auf unsere Produkte.',6]];
+$('#schritte').innerHTML=S.map((s,i)=>`<div class="schritt"><${i?'h2':'h1'}>${s[1]}</${i?'h2':'h1'}><p>${s[2]}</p>${i===0||i===7?`<a class="b" href="#plan">${i?'Mein Bad planen':'Rückruf anfragen'}</a>`:''}</div>`).join('');
+$('#gew').innerHTML=S.slice(1).map((s,i)=>`<button data-s="${i+1}">${s[0]}</button>`).join('');
+const L=()=>$('#bau').offsetHeight-$('#fest').offsetHeight,ziel=()=>Math.min(7,Math.max(0,scrollY/L()*7));let akt=-1;
+function zeig(p){const k=Math.min(7,Math.floor(p+.72));document.querySelectorAll('#gew button').forEach((b,i)=>b.style.setProperty('--f',Math.min(1,Math.max(0,p-i))));if(k===akt)return;akt=k;document.querySelectorAll('.schritt').forEach((e,i)=>{e.classList.toggle('an',i===k);e.classList.toggle('vor',i<k)});document.querySelectorAll('#gew button').forEach((b,i)=>i+1===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));$('#n').textContent=S[k][3]}
+$('#gew').onclick=e=>{const b=e.target.closest('button');if(b)scrollTo({top:b.dataset.s/7*L(),behavior:ruhe.matches?'auto':'smooth'})};zeig(ziel());addEventListener('scroll',()=>zeig(ziel()),{passive:true});
+
+/* ---------- Grundriss ---------- */
+const D={wanne:['Wanne',1.7,.75],dusche:['Dusche',.9,.9],wt:['Waschtisch',.9,.5],wc:['WC',.4,.55],wm:['Waschmaschine',.6,.6],hk:['Heizkörper',.6,.12]};
+let raum={w:3.2,h:2.6,d:{wanne:{x:.05,y:1.8,r:0,an:1},dusche:{x:.05,y:.05,r:0,an:1},wt:{x:1.4,y:.05,r:0,an:1},wc:{x:2.7,y:.05,r:0,an:1},wm:{x:2.55,y:1.9,r:0,an:0},hk:{x:2.0,y:2.4,r:0,an:0}}},wahl=null;
+try{const j=JSON.parse(localStorage.getItem('bau-raum'));if(j&&j.w>=1&&j.w<=4.6&&j.h>=1&&j.h<=3.7&&Object.keys(D).every(k=>j.d&&j.d[k]&&isFinite(j.d[k].x+j.d[k].y)))raum=j}catch{}
+const z=n=>n.toFixed(1).replace('.',','),gr=k=>raum.d[k].r?[D[k][2],D[k][1]]:[D[k][1],D[k][2]],kl=(a,b,x)=>Math.min(Math.max(a,b),Math.max(a,x)),sn=x=>Math.round(x*20)/20;
+const bild={wanne:(w,h)=>`<rect class="k" x=".07" y=".07" width="${w-.14}" height="${h-.14}" rx="${Math.min(w,h)*.38}"/>`,dusche:(w,h)=>`<path class="k" d="M0 0L${w} ${h}M${w} 0L0 ${h}"/><circle class="k" cx="${w/2}" cy="${h/2}" r=".07" style="fill:#fff"/>`,wt:(w,h)=>`<ellipse class="k" cx="${w/2}" cy="${w>h?.19:h/2}" rx="${w>h?.24:.15}" ry="${w>h?.13:.24}"/>`,wc:(w,h)=>`<ellipse class="k" cx="${w/2}" cy="${h/2}" rx="${w*.33}" ry="${h*.36}"/>`,wm:(w,h)=>`<circle class="k" cx="${w/2}" cy="${h/2}" r=".19"/>`,hk:(w,h)=>`<path class="k" d="M${w*.25} 0V${h}M${w*.5} 0V${h}M${w*.75} 0V${h}"/>`};
+const an=()=>Object.keys(D).filter(k=>raum.d[k].an);
+function stoss(a,b){const p=raum.d[a],q=raum.d[b],[w,h]=gr(a),[u,v]=gr(b);return p.x<q.x+u-.011&&q.x<p.x+w-.011&&p.y<q.y+v-.011&&q.y<p.y+h-.011}
+function plan(f){
+ for(const k in D){const [w,h]=gr(k),p=raum.d[k];p.x=kl(0,raum.w-w,p.x);p.y=kl(0,raum.h-h,p.y)}
+ const A=an(),eng=new Set;A.forEach((a,i)=>{const [w,h]=gr(a);if(w>raum.w+.01||h>raum.h+.01)eng.add(a);A.slice(i+1).forEach(b=>{if(stoss(a,b)){eng.add(a);eng.add(b)}})});
+ let g='';for(let x=0;x<=4.6;x+=.5)g+=`<path d="M${x} 0V3.7" stroke="#2b6a80" stroke-width=".008"/>`;for(let y=0;y<=3.7;y+=.5)g+=`<path d="M0 ${y}H4.6" stroke="#2b6a80" stroke-width=".008"/>`;
+ $('#svg').innerHTML=g+`<rect x="-.07" y="-.07" width="${raum.w+.14}" height="${raum.h+.14}" fill="#dcebea" stroke="#fff" stroke-width=".14"/><text x="${raum.w/2}" y="-.22" text-anchor="middle" font-size=".19" fill="#fff">${z(raum.w)} m</text><text x="-.26" y="${raum.h/2}" text-anchor="middle" font-size=".19" fill="#fff" transform="rotate(-90 -.26 ${raum.h/2})">${z(raum.h)} m</text>`
+ +A.map(k=>{const p=raum.d[k],[w,h]=gr(k);return `<g class="ding${eng.has(k)?' eng':''}${wahl===k?' an':''}" id="d-${k}" data-k="${k}" tabindex="0" role="button" aria-label="${D[k][0]}, verschieben mit Pfeiltasten, drehen mit R" transform="translate(${p.x} ${p.y})"><rect class="r" width="${w}" height="${h}" rx=".03"/>${bild[k](w,h)}${w>.85?`<text x="${w/2}" y="${k==='wt'?h-.05:h/2+(k==='dusche'?.36:.05)}" text-anchor="middle" font-size=".115" fill="#0a3444">${D[k][0]}</text>`:''}</g>`}).join('')
+ +`<circle class="griff" id="griff" tabindex="0" role="slider" aria-label="Raumgröße, ändern mit Pfeiltasten" aria-valuemin="1" aria-valuemax="17" aria-valuenow="${(raum.w*raum.h).toFixed(1)}" aria-valuetext="${z(raum.w)} mal ${z(raum.h)} Meter" cx="${raum.w+.07}" cy="${raum.h+.07}" r=".17"/>`;
+ $('#qm').textContent=z(raum.w*raum.h)+' m²';$('#mass').textContent=z(raum.w)+' × '+z(raum.h)+' m';
+ $('#hin').textContent=eng.size?'Hier wird es eng: '+[...eng].map(k=>D[k][0]).join(' und ')+'.':'';
+ $('#wz').innerHTML=Object.keys(D).map(k=>`<button type="button" data-w="${k}" aria-pressed="${!!raum.d[k].an}">${D[k][0]}</button>`).join('')+`<button type="button" id="dreh"${wahl&&raum.d[wahl].an?'':' disabled style="opacity:.55"'}>${wahl&&raum.d[wahl].an?D[wahl][0]+' drehen':'Drehen'}</button>`;
+ if(f)document.getElementById(f)?.focus({preventScroll:true});try{localStorage.setItem('bau-raum',JSON.stringify(raum))}catch{}}
+const sv=$('#svg'),pt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());return[q.x,q.y]};let zieh=null;
+sv.onpointerdown=e=>{const g=e.target.closest('.ding'),[x,y]=pt(e);if(e.target.id==='griff')zieh={g:1};else if(g){wahl=g.dataset.k;zieh={k:wahl,dx:x-raum.d[wahl].x,dy:y-raum.d[wahl].y}}else wahl=null;if(zieh)sv.setPointerCapture(e.pointerId);plan()};
+sv.onpointermove=e=>{if(!zieh)return;const [x,y]=pt(e);if(zieh.g){raum.w=kl(1,4.6,sn(x-.07));raum.h=kl(1,3.7,sn(y-.07))}else{const p=raum.d[zieh.k];p.x=sn(x-zieh.dx);p.y=sn(y-zieh.dy)}plan()};sv.onpointerup=sv.onpointercancel=()=>zieh=null;
+const dreh=k=>{raum.d[k].r^=1};sv.ondblclick=e=>{const g=e.target.closest('.ding');if(g){dreh(g.dataset.k);plan()}};
+sv.onkeydown=e=>{const v={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,-.05],ArrowDown:[0,.05]}[e.key],t=e.target;if(t.id==='griff'&&v){raum.w=kl(1,4.6,sn(raum.w+v[0]*2));raum.h=kl(1,3.7,sn(raum.h+v[1]*2));e.preventDefault();plan('griff')}else if(t.dataset.k){const k=t.dataset.k;wahl=k;if(v){raum.d[k].x=sn(raum.d[k].x+v[0]);raum.d[k].y=sn(raum.d[k].y+v[1])}else if(e.key==='r'||e.key==='R')dreh(k);else return;e.preventDefault();plan('d-'+k)}};
+$('#wz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='dreh'){dreh(wahl);plan('dreh')}else{const k=b.dataset.w;raum.d[k].an^=1;wahl=raum.d[k].an?k:null;plan();$(`[data-w=${k}]`).focus({preventScroll:true})}};plan();
+
+/* ---------- Rückruf: nächste fünf Arbeitstage in Baden-Württemberg ---------- */
+function frei(d){const j=d.getFullYear(),a=j%19,b=j/100|0,c=j%100,q=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-q-c%4)%7,m=(a+11*q+22*l)/451|0,o=q+l-7*m+114,O=new Date(j,(o/31|0)-1,o%31+1),off=Math.round((new Date(j,d.getMonth(),d.getDate())-O)/864e5);return d.getDay()%6===0||['1.1','6.1','1.5','3.10','1.11','25.12','26.12'].includes(d.getDate()+'.'+(d.getMonth()+1))||[-2,1,39,50,60].includes(off)}
+const T=[];for(let d=new Date,i=0;T.length<5&&i<30;i++){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);if(!frei(d))T.push(d)}
+const fmt=(d,o)=>d.toLocaleDateString('de-DE',o);
+$('#tage').innerHTML=T.map((d,i)=>`<label><input type="radio" name="tag" id="tag${i}" value="${fmt(d,{weekday:'long',day:'numeric',month:'long'})}"${i?'':' checked'} aria-label="${fmt(d,{weekday:'long',day:'numeric',month:'long'})}"><span>${fmt(d,{weekday:'short'})}<b>${d.getDate()}</b>${fmt(d,{month:'short'})}</span></label>`).join('');
+$('#zeiten').innerHTML=['7–9 Uhr','9–12 Uhr','12–15 Uhr','15–17 Uhr'].map((t,i)=>`<label><input type="radio" name="zeit" id="zeit${i}" value="${t}"${i===1?' checked':''}><span>${t}</span></label>`).join('');
+$('#form').onsubmit=e=>{e.preventDefault();const v=i=>$('#'+i).value.trim(),r=n=>$(`[name=${n}]:checked`).value;$('#f1').textContent=v('name')?'':'Bitte tragen Sie Ihren Namen ein.';$('#f2').textContent=v('tel').replace(/\D/g,'').length>5?'':'Bitte geben Sie eine vollständige Telefonnummer an.';if($('#f1').textContent)return $('#name').focus();if($('#f2').textContent)return $('#tel').focus();
+ const t=`Guten Tag, bitte rufen Sie mich zurück.\n\nWunschtermin: ${r('tag')}, ${r('zeit')}\nName: ${v('name')}\nTelefon: ${v('tel')}\n\nMein Raum: ${z(raum.w)} × ${z(raum.h)} m (${z(raum.w*raum.h)} m²)\nEinrichtung: ${an().map(k=>D[k][0]).join(', ')||'noch offen'}${v('text')?'\n\n'+v('text'):''}`;
+ $('#aus').textContent=t;$('#ml').href='mailto:bad.design@arcor.de?subject='+encodeURIComponent('Rückruf: '+r('tag')+', '+r('zeit'))+'&body='+encodeURIComponent(t);$('#form').hidden=true;$('#fertig').hidden=false;$('#fertig').focus()};
+$('#zur').onclick=()=>{$('#form').hidden=false;$('#fertig').hidden=true};
+$('#kop').onclick=async e=>{try{await navigator.clipboard.writeText($('#aus').textContent);e.target.textContent='Kopiert'}catch{getSelection().selectAllChildren($('#aus'));e.target.textContent='Text ist markiert'}};
+</script>
+<script type="module">
+import { Sammler, modellLicht } from './licht.js';
+import { baustelle } from './szene.js';
+const c=$('#c'),B=baustelle(c),licht=modellLicht(B.s,B.sun,B.himmel),samm=new Sammler(B.r,innerWidth<=860?64:110);let ruhT=0,foto=0,bereit=0, W,H,d=Math.min(devicePixelRatio||1,1.75),p=ziel(),dirty=1,last=0,slow=0,zy=0,dn=null;
+const rect=()=>mob()?[0,62,W,(H-62)*.5]:[W*.385,66,W*.615,H-66-100];
+function mass(){W=$('#fest').clientWidth;H=$('#fest').clientHeight;B.r.setPixelRatio(d);B.r.setSize(W,H,false);dirty=1}
+c.onpointerdown=e=>dn={x:e.clientX,y:zy};addEventListener('pointermove',e=>{if(dn){zy=Math.max(-.6,Math.min(.6,dn.y-(e.clientX-dn.x)*.005));dirty=1}});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>dn=null);
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0),z=ziel(),lang=t-last;last=t;if(scrollY>$('#warum').offsetTop)return;
+ const e=ruhe.matches?1:1-Math.exp(-dt*9);if(Math.abs(z-p)>1e-4||Math.abs(zy-B.st.yaw)>1e-4){p+=(z-p)*e;B.st.yaw+=(zy-B.st.yaw)*e;dirty=1;slow=lang>45&&lang<250?slow+1:Math.max(0,slow-1);if(slow>14&&d>.8){d=Math.max(.8,d*.8);slow=0;mass()}}
+ if(dirty){dirty=0;ruhT=t;samm.n=0;foto=0;licht.modus(false);B.render(p,rect(),W,H)}
+ else if(bereit&&!dn&&t-ruhT>300&&!(foto&&samm.fertig)){if(!foto){foto=1;samm.start(()=>B.render(p,rect(),W,H));licht.modus(true)}probe()}}
+function probe(){licht.stichprobe();B.render(p,rect(),W,H,()=>samm.zittern(B.cam),f=>samm.sample(f));samm.zeig()}
+addEventListener('resize',mass);mass();B.render(p,rect(),W,H);requestAnimationFrame(frame);setTimeout(()=>{licht.modus(true);B.r.setRenderTarget(samm.roh);const w=B.r.compileAsync(B.s,B.cam);B.r.setRenderTarget(null);licht.modus(false);w.then(()=>bereit=1,()=>bereit=1)},300);window.__bau={ruhig:n=>{dirty=0;foto=1;samm.start(()=>B.render(p,rect(),W,H));licht.modus(true);for(let i=0;i<n;i++)probe()},B,bei:q=>{p=q;licht.modus(false);zeig(q);B.render(q,rect(),W,H)}};
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

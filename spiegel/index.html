@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>A.L Bad Design – Der Spiegel</title>
+<meta name="claude:search" content="Website-Entwurf für ein Badsanierungs-Unternehmen mit einem beschlagenen Badspiegel. Besucher wischen den Dampf mit Finger oder Maus weg und entdecken dahinter drei fertige Bäder. Die Kontaktanfrage wird als Brief mit Lücken ausgefüllt. Petrol, Türkis und Limette aus dem bisherigen Auftritt.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--blau:#106c8a;--tief:#0a2a5c;--cyan:#2abfd3;--dampf:#e2f3f5;--petrol:#3097a4;--limette:#acbd3f;--weiss:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--weiss);color:var(--tief);font:400 17px/1.6 Amiko,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;margin:0;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.3vw,4rem)}h2{font-size:clamp(1.9rem,3.7vw,3.2rem)}p{margin:0;max-width:33em}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border-radius:27px;border:0;background:var(--limette);color:#261c14;font-weight:700;text-decoration:none;transition:background-color .2s}
+.b:hover{background:#c0d152}
+#spiegel{position:relative;height:100svh;min-height:600px;max-height:1200px;background:var(--dampf);overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.oben{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:30px;padding:18px clamp(18px,3.6vw,56px);pointer-events:none;z-index:2}.oben>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:1.2rem;margin-right:auto;white-space:nowrap;color:#1aa3dc;font-family:Verdana,Geneva,sans-serif;font-weight:400;background:#fff;border-radius:29px;padding:4px 22px 4px 4px}.logo svg{width:46px;height:46px;flex:none}
+.oben nav{display:flex;gap:6px;background:#fff;border-radius:27px;padding:4px}.oben nav a{text-decoration:none;padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:22px;font-weight:600;font-size:.98rem}.oben nav a:hover{background:var(--dampf)}.oben nav a:last-child{background:var(--blau);color:#fff}
+.text{position:absolute;left:clamp(18px,3.6vw,56px);top:50%;translate:0 -50%;width:min(43%,640px);display:grid;gap:22px;pointer-events:none;color:var(--tief)}.text a{pointer-events:auto;justify-self:start}
+.leiste{position:absolute;z-index:2;right:clamp(18px,3.6vw,56px);bottom:24px;display:flex;gap:6px;background:#fff;border-radius:30px;padding:6px;align-items:center;max-width:calc(100% - 36px);overflow-x:auto;scrollbar-width:none}
+.leiste button{flex:none;border:0;background:none;border-radius:24px;min-height:48px;padding:0 18px;display:flex;align-items:center;gap:10px;font-weight:600}
+.leiste i{width:26px;height:26px;border-radius:50%}.leiste [aria-pressed=true]{background:var(--dampf)}.leiste #frei{background:var(--cyan);color:var(--tief)}
+#leistung{background:var(--blau);color:#fff;padding:clamp(80px,11vw,170px) clamp(18px,3.6vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:60px clamp(40px,8vw,140px);align-items:start;position:relative;overflow:hidden}
+#leistung h2{font-size:clamp(2.2rem,4.4vw,4rem)}
+.nah{position:sticky;top:80px;display:grid;gap:34px}.nah h2{position:static!important}.nah img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:28px;display:block}.punkte{display:grid;gap:44px}.punkte h3{font-weight:600;font-size:1.55rem;letter-spacing:-.01em;margin:0 0 8px;line-height:1.25}.punkte p{color:#e3f4f7;font-size:1.08rem}
+#baeder{padding:clamp(80px,9vw,140px) 0;display:grid;gap:48px}#baeder .kopf{padding:0 clamp(18px,3.6vw,56px);display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end}
+.reihe{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(18px,3.6vw,56px) 18px;scroll-padding:0 clamp(18px,3.6vw,56px)}
+.reihe figure{flex:0 0 min(78vw,900px);margin:0;scroll-snap-align:start;display:grid;gap:18px}
+.reihe img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:28px}
+.reihe figcaption{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:center}.reihe strong{display:block;font-weight:600;font-size:1.25rem}
+.link{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--cyan);text-decoration-thickness:2px;font-weight:600}
+#anfrage{background:var(--dampf);padding:clamp(80px,9vw,140px) clamp(18px,3.6vw,56px)}
+.brief{max-width:1120px;margin:0 auto;display:grid;gap:44px}
+.satz{font-weight:400;font-size:clamp(1.35rem,2.7vw,2.35rem);line-height:2.3;letter-spacing:-.015em;max-width:none}.z{white-space:nowrap}
+.satz input,.satz select{font-weight:400;font-size:.94em;color:var(--blau);background:#fff;border:0;border-radius:16px;padding:.14em .6em;min-height:46px;line-height:1.35;max-width:100%;vertical-align:baseline;letter-spacing:-.01em}
+.satz input::placeholder{color:#56709f;opacity:1}
+.satz select{appearance:none;field-sizing:content;padding-right:1.7em;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2325b4ee' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right .6em center/.55em}
+.satz [aria-invalid=true]{box-shadow:0 0 0 3px #c2185b}
+#s-name{width:8.4em}#s-ort{width:7em}#s-ziel{width:10em}
+.notiz{display:grid;gap:10px}.notiz textarea{width:100%;min-height:110px;border:0;border-radius:20px;padding:18px 20px;background:#fff;resize:vertical;font-size:17px}.notiz label{font-weight:600}
+.akt{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}.fehler{color:#a01349;font-weight:600}.fehler:empty{display:none}
+#fertig[hidden],#form[hidden]{display:none}#fertig,#form{display:grid;gap:36px}#fertig pre{white-space:pre-wrap;font:inherit;font-size:1.08rem;background:#fff;border-radius:28px;padding:32px;margin:0;overflow-wrap:anywhere}
+footer{background:var(--petrol);color:#06222b;padding:clamp(60px,7vw,110px) clamp(18px,3.6vw,56px) 40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:44px}
+footer .gross{font-weight:700;font-size:clamp(2rem,5vw,4.3rem);letter-spacing:-.03em;text-decoration:none;line-height:1.1;display:block}footer .gross:hover{color:#fff}
+.status{display:flex;align-items:center;gap:12px;margin-bottom:14px}.status::before{content:"";width:14px;height:14px;border-radius:50% 50% 50% 0;rotate:135deg;background:#0a2a5c}.status.auf::before{background:#dfee79}
+footer small{grid-column:1/-1;font-size:.92rem;color:#06222b}
+@media(max-width:860px){
+ body{font-size:16px}.oben{padding:12px 16px;gap:10px}.oben nav a:not(:last-child){display:none}.logo svg{width:40px;height:40px}.logo{font-size:1.05rem}
+ .text{width:auto;right:18px;top:84px;translate:none;gap:14px}.text .b{display:none}h1{font-size:2.25rem}
+ .leiste{left:16px;right:16px;bottom:16px}.leiste button{padding:0 14px}
+ #leistung,footer{grid-template-columns:minmax(0,1fr)}.nah{position:static}#leistung h2{font-size:2.1rem}.reihe figure{flex-basis:86vw}.reihe img{aspect-ratio:4/5;border-radius:22px}
+ .satz{font-size:1.25rem;line-height:2.75}.z select{max-width:calc(100vw - 48px)}#fertig pre{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section id="spiegel">
+ <canvas id="cv" role="img" aria-label="Beschlagener Badspiegel. Wischen macht das fertige Bad dahinter sichtbar. Ohne Maus: Knopf Freiwischen."></canvas>
+ <div class="oben"><a class="logo" href="#spiegel"><svg viewBox="0 0 46 46" aria-hidden="true"><defs><radialGradient id="lg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#2f6fd6"/><stop offset=".55" stop-color="#123f9c"/><stop offset="1" stop-color="#0a2466"/></radialGradient></defs><circle cx="23" cy="23" r="23" fill="url(#lg)"/><g fill="#7fd3f7" opacity=".85"><circle cx="34" cy="9.500" r="2.200"/><circle cx="12" cy="37" r="2.600"/><circle cx="38" cy="33" r="1.600"/><circle cx="9" cy="12" r="1.500"/><circle cx="20" cy="6" r="1.100"/><circle cx="26" cy="39" r="1.300"/></g><text x="23" y="30" text-anchor="middle" font-family="Verdana,sans-serif" font-size="18" fill="#fff">AL</text></svg>Bad Design</a><nav aria-label="Hauptmenü"><a href="#leistung">Leistung</a><a href="#baeder">Bäder</a><a href="#anfrage">Anfrage</a></nav></div>
+ <div class="text" id="text"><h1>Ihr neues Bad ist schon da. Wischen Sie den Spiegel frei.</h1><p>A.L Bad Design aus Leonberg plant und baut Ihr Wohlfühlbad: ein Ansprechpartner, alle Gewerke, ein Festpreis.</p><a class="b" href="#anfrage">Anfrage schreiben</a></div>
+ <div class="leiste" id="leiste"></div>
+</section>
+<section id="leistung"><div class="nah"><h2>Sie wünschen es sich. Wir kümmern uns um den Rest.</h2><img src="detail-becken.jpg" alt="Nahaufnahme: Waschbecken mit Wandarmatur vor petrolfarbenen Fliesen" loading="lazy" width="1400" height="930"></div>
+ <div class="punkte"><div><h3>Ein Ansprechpartner für alle Gewerke</h3><p>Wir organisieren das ganze Projekt aus einer Hand. Zeitraubende Verhandlungen mit einzelnen Betrieben entfallen.</p></div><div><h3>Zum Festpreis</h3><p>Sie wissen vor dem ersten Handgriff, was Ihr Bad kostet.</p></div><div><h3>Beratung zwischen echten Materialien</h3><p>Wir nehmen uns Zeit für Sie, auf Wunsch in den Showrooms unserer Kooperationshändler.</p></div><div><h3>Garantie auf Qualität</h3><p>Hochwertige Materialien, erfahrene Handwerker und eine Qualitätsgarantie auf unsere Produkte.</p></div><div><h3>Schnell und flexibel</h3><p>Kurzfristige Termine und flexible Arbeitszeiten, vom Standardfall bis zum Sonderauftrag. Auch in der Küche.</p></div></div>
+</section>
+<section id="baeder"><div class="kopf"><h2>Drei Bäder, drei Stimmungen</h2><p>Visualisierungen als Anregung. Ihres entsteht nach Ihren Wünschen, schlicht oder edel.</p></div><div class="reihe" id="reihe" tabindex="0" aria-label="Bäder, seitlich scrollbar"></div></section>
+<section id="anfrage"><div class="brief"><h2>Schreiben Sie uns einen Satz</h2>
+ <form id="form" novalidate>
+  <p class="satz">Guten Tag, ich heiße <input id="s-name" aria-label="Ihr Name" placeholder="Ihr Name" autocomplete="name"> und wohne in <span class="z"><input id="s-ort" aria-label="Ihr Wohnort" placeholder="Leonberg" autocomplete="address-level2">.</span> Ich möchte <span class="z"><select id="s-was" aria-label="Vorhaben"><option>mein Bad komplett erneuern</option><option>mein Bad teilweise erneuern</option><option>ein Gäste-WC erneuern</option><option>meine Küche erneuern</option><option>mich erst einmal beraten lassen</option></select>,</span> am liebsten <span class="z"><select id="s-wann" aria-label="Zeitraum"><option>so bald wie möglich</option><option>in den nächsten 3 Monaten</option><option>im nächsten halben Jahr</option><option>irgendwann später</option></select>.</span> Am wichtigsten ist mir <span class="z"><select id="s-wichtig" aria-label="Das Wichtigste"><option>ein fester Preis</option><option>eine kurze Bauzeit</option><option>eine schöne Gestaltung</option><option>ein bequemer Einstieg in die Dusche</option><option>mehr Platz und Stauraum</option></select>.</span> Bitte melden Sie sich <select id="s-weg" aria-label="Kontaktweg"><option value="tel">telefonisch</option><option value="mail">per E-Mail</option></select> unter <span class="z"><input id="s-ziel" type="tel" aria-label="Telefonnummer" placeholder="Telefonnummer" autocomplete="tel">.</span></p>
+  <div class="notiz"><label for="s-mehr">Möchten Sie noch etwas ergänzen? (optional)</label><textarea id="s-mehr"></textarea></div>
+  <p class="fehler" id="fehler" role="alert"></p>
+  <div class="akt"><button class="b">Anfrage zusammenstellen</button><span>Oder direkt anrufen: <a href="tel:+491721028780">0172 1028780</a></span></div>
+ </form>
+ <div id="fertig" hidden tabindex="-1"><p>Ihre Anfrage ist fertig. In diesem Entwurf wird noch nichts automatisch verschickt: Senden Sie den Text per E-Mail oder kopieren Sie ihn.</p><pre id="aus"></pre><div class="akt"><a class="b" id="ml">Per E-Mail senden</a><button class="link" id="kop">Text kopieren</button><button class="link" id="zur">Bearbeiten</button></div><p>An bad.design@arcor.de</p></div>
+</div></section>
+<footer><div><p class="status" id="status"></p><a class="gross" href="tel:+491721028780">0172 1028780</a></div><p>A.L Bad Design GmbH<br>Blaubeurer Weg 15<br>71229 Leonberg</p><p><a href="mailto:bad.design@arcor.de">bad.design@arcor.de</a><br>Montag bis Freitag<br>7 bis 17 Uhr</p><small>HRB 745737, Handwerkskammer Stuttgart</small></footer>
+<script>{
+const $=s=>document.querySelector(s),ruhe=matchMedia('(prefers-reduced-motion: reduce)');
+const B=[{f:'bad-petrol.jpg',n:'Petrol',c:'#3097a4',d:'Großformat, Edelstahl und helle Eiche im Morgenlicht',a:'Petrolfarbenes Bad mit freistehender Wanne, rundem Spiegel und Walk-in-Dusche',x:.5},{f:'bad-bronze.jpg',n:'Bronzebraun',c:'#6b5a4c',d:'Metallisch schimmerndes Großformat mit Messing und Eiche',a:'Bronzebraun gefliestes Bad mit Wanne am Fenster und Messingarmaturen',x:.42},{f:'bad-tiefblau.jpg',n:'Tiefblau',c:'#0c4a78',d:'Schmale Stäbchenfliesen und warmes Licht am späten Abend',a:'Tiefblaues Bad am späten Abend mit warm beleuchtetem Waschplatz',x:.4,w:0}];
+let cur=0;
+$('#leiste').innerHTML=B.map((b,i)=>`<button data-i="${i}" aria-pressed="${!i}"><i style="background:${b.c}"></i>${b.n}</button>`).join('')+'<button id="frei">Freiwischen</button>';
+$('#reihe').innerHTML=B.map((b,i)=>`<figure><img src="${b.f}" alt="${b.a}" loading="lazy" width="1800" height="1192"><figcaption><div><strong>${b.n}</strong>${b.d}</div><button class="link" data-i="${i}">Im Spiegel ansehen</button></figcaption></figure>`).join('');
+
+/* ---------- Spiegel: Dampfmaske und Tropfen auf 2D-Canvas, Optik im Shader ---------- */
+const cv=$('#cv'),gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:false});
+const mk=()=>{const c=document.createElement('canvas');return[c,c.getContext('2d')]};
+const [mC,mX]=mk(),[bC,bX]=mk(),[dC,dX]=mk();let W=1,H=1,S=.6,imgs=[],ready=false,dampf=0,ziel=null,runs=[],akt=2,guard=[0,0,0,0];
+const spr=(()=>{const n=64,[c,x]=mk();c.width=c.height=n;const d=x.createImageData(n,n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,v=(j+.5)/n*2-1,r=Math.hypot(u,v),k=(j*n+i)*4;d.data[k]=(u*.5+.5)*255;d.data[k+1]=(v*.5+.5)*255;d.data[k+2]=Math.max(0,1-r)*255;d.data[k+3]=Math.min(1,Math.max(0,(1-r)*4))*255}x.putImageData(d,0,0);return c})();
+const pinsel=(()=>{const n=128,[c,x]=mk();c.width=c.height=n;const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.62,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,n,n);return c})();
+let P,U={},T={};
+const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D img,blr,msk,drp;uniform vec2 res,ir;uniform float fx,off,dampf,hell;uniform vec4 gd;
+vec2 cov(vec2 u){float a=res.x/(res.y*(1.-off)),b=ir.x/ir.y;u.y=(u.y-off)/(1.-off);vec2 s=a>b?vec2(1.,b/a):vec2(a/b,1.);return clamp(vec2((u.x-.5)*s.x+mix(s.x*.5,1.-s.x*.5,fx),(u.y-.5)*s.y+.5),.002,.998);}
+float h(vec2 q){return fract(sin(dot(q,vec2(12.989,78.233)))*43758.545);}
+float M(vec2 u){return texture2D(msk,u).r;}
+void main(){vec2 px=1./res,e=px*3.;float m0=M(v);vec2 g=vec2(M(v+vec2(e.x,0.))-M(v-vec2(e.x,0.)),M(v+vec2(0.,e.y))-M(v-vec2(0.,e.y)));
+ vec2 fp=v*res;vec2 dq=max(gd.xy-fp,fp-gd.zw);float sd=length(max(dq,0.));float gu=smoothstep(4.,70.,sd);
+ float m=smoothstep(.18,.72,m0)*gu*(1.-dampf);
+ vec3 sharp=texture2D(img,cov(v+g*.012)).rgb,b=texture2D(blr,cov(v)).rgb;
+ float gr=h(floor(fp*.8))*.5+h(floor(fp*.37)+7.)*.5;vec3 nebel=vec3(.885,.952,.96);
+ vec3 fog=mix(b,nebel,mix(.84,.6,gu)*hell)+(gr-.5)*.045;
+ vec3 c=mix(fog,sharp,m);float rand=m*(1.-m)*4.;c+=dot(g,vec2(-.5,-.8))*rand*.28;
+ vec4 d=texture2D(drp,v);float a=smoothstep(.35,.75,d.a)*mix(.35,1.,gu)*(1.-dampf*.6);if(a>.01){vec2 n=(d.rg-.5)*2.;vec3 q=texture2D(img,cov(v+n*vec2(.05,.07))).rgb;float k=dot(n,n);q=q*(1.08-.45*k*max(0.,.4-n.y))+smoothstep(.72,1.,dot(normalize(vec3(n,.7)),normalize(vec3(-.45,-.6,.65))))*.55;c=mix(c,q,a*.92);}
+ gl_FragColor=vec4(c,1.);}`;
+function init(){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ ['img','blr','msk','drp'].forEach((n,i)=>{T[n]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,T[n]);for(const[k,w]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,w);gl.uniform1i(gl.getUniformLocation(P,n),i)});
+ ['res','ir','fx','off','dampf','hell','gd'].forEach(n=>U[n]=gl.getUniformLocation(P,n))}
+const up=(i,c)=>{gl.activeTexture(gl.TEXTURE0+i);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)};
+function zeig(i){cur=i;const q=imgs[i];up(0,q);const [c,x]=mk();c.width=192;c.height=128;x.filter='blur(5px)';x.drawImage(q,-8,-6,208,140);up(1,c);gl.uniform2f(U.ir,q.naturalWidth,q.naturalHeight);gl.uniform1f(U.fx,innerWidth<=860?B[i].x:B[i].w??B[i].x);document.querySelectorAll('#leiste [data-i]').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));akt=3}
+function perlen(n){for(let i=0;i<n;i++){const r=(.8+Math.random()**5*5.5)*S*1.5,x=Math.random()*mC.width,y=Math.random()*mC.height;bX.drawImage(spr,x-r,y-r,r*2,r*2.15)}}
+function wisch(x0,y0,x1,y1,r){const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/(r*.22))+1;for(let i=0;i<=n;i++){const x=(x0+(x1-x0)*i/n)*S,y=(y0+(y1-y0)*i/n)*S,k=r*S;mX.drawImage(pinsel,x-k,y-k,k*2,k*2);bX.globalCompositeOperation='destination-out';bX.drawImage(pinsel,x-k,y-k,k*2,k*2);bX.globalCompositeOperation='source-over'}
+ if(Math.random()<.13&&runs.length<16)runs.push({x:x1+(Math.random()-.5)*r*1.2,y:y1+r*.8,r:3.5+Math.random()*4.5,v:0,w:20+Math.random()*50});akt=2}
+const radius=()=>Math.max(38,Math.min(74,innerWidth*.05));
+function mass(){const r=$('#spiegel').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<90&&ready){H=r.height;}else{const alt=ready?(()=>{const[c,x]=mk();c.width=mC.width;c.height=mC.height;x.drawImage(mC,0,0);return c})():null;W=r.width;H=r.height;[mC,bC,dC].forEach(c=>{c.width=W*S;c.height=H*S});mX.fillStyle='#000';mX.fillRect(0,0,mC.width,mC.height);if(alt)mX.drawImage(alt,0,0,mC.width,mC.height);perlen(W*H/1500)}
+ cv.width=W*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height);const t=$('#text').getBoundingClientRect();guard=[t.left-26,t.top-r.top-22,t.right+14,t.bottom-r.top+18];gl.uniform2f(U.res,W,H);gl.uniform4f(U.gd,...guard);gl.uniform1f(U.off,innerWidth<=860?.24:0);akt=3}
+let last=0,fade=0,demo=null;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(scrollY>H||document.hidden)return;
+ if(demo){demo.t+=dt/demo.d;const n=demo.f(Math.min(1,demo.t));if(demo.p)wisch(...demo.p,...n,demo.r);demo.p=n;if(demo.t>=1){const e=demo.e;demo=null;e&&e()}}
+ if(ziel!==null){dampf+=dt*2.2;if(dampf>=1){dampf=1;mX.fillStyle='#000';mX.fillRect(0,0,mC.width,mC.height);bX.clearRect(0,0,bC.width,bC.height);perlen(W*H/1500);runs=[];zeig(ziel);ziel=null;auftakt()}akt=2}else if(dampf>0){dampf=Math.max(0,dampf-dt*1.6);akt=2}
+ fade+=dt;if(fade>.9&&!demo){fade=0;mX.fillStyle='rgba(0,0,0,.018)';mX.fillRect(0,0,mC.width,mC.height);akt=1}
+ for(const q of runs){q.w-=dt*60;if(q.w<0){q.v=Math.min(q.v+dt*(160+q.r*50),70+q.r*55);if(Math.random()<.03)q.v*=.25;const y=q.y;q.y+=q.v*dt;q.x+=(Math.random()-.5)*.7;const k=q.r*1.35*S;mX.drawImage(pinsel,q.x*S-k,y*S-k,k*2,k*2+(q.y-y)*S);bX.globalCompositeOperation='destination-out';bX.drawImage(pinsel,q.x*S-k,y*S-k,k*2,k*2);bX.globalCompositeOperation='source-over';q.r-=dt*.45}akt=Math.max(akt,1)}
+ runs=runs.filter(q=>q.y<H+20&&q.r>1.4);
+ if(akt>0){akt--;dX.clearRect(0,0,dC.width,dC.height);dX.drawImage(bC,0,0);for(const q of runs){const w=q.r*S*1.15,h=w*(1.25+q.v/420);dX.drawImage(spr,q.x*S-w,q.y*S-h,w*2,h*2)}up(2,mC);up(3,dC);gl.uniform1f(U.dampf,dampf);gl.uniform1f(U.hell,1);gl.drawArrays(gl.TRIANGLES,0,3)}
+}
+function bahn(){return innerWidth<=860?t=>[W*(.5+.4*Math.sin(t*Math.PI*5)),H*(.5+.32*t)]:t=>[W*(.73+.2*Math.sin(t*Math.PI*5+.6)),H*(.2+.58*t)]}
+function auftakt(){const f=bahn(),r=radius()*1.45;if(ruhe.matches){for(let i=0;i<60;i++)wisch(...f(i/60),...f((i+1)/60),r);runs=[];akt=2}else demo={t:0,d:2.1,f:t=>f(t*t*(3-2*t)),r}}
+let lp=null;const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const zug=e=>{const p=pos(e);if(e.pointerType==='mouse'||lp){if(lp){demo=null;wisch(...lp,...p,radius())}lp=p}};
+cv.addEventListener('pointerdown',e=>{lp=pos(e);demo=null;wisch(...lp,...lp,radius())});cv.addEventListener('pointermove',zug);
+for(const n of['pointerup','pointercancel','pointerleave'])cv.addEventListener(n,e=>{if(e.pointerType!=='mouse'||n==='pointerleave')lp=null});
+const waehl=i=>{if(!ready||!imgs[i])return;demo=null;if(ruhe.matches)dampf=1;ziel=i};
+$('#leiste').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i)return waehl(+b.dataset.i);if(!ready)return;const r=radius()*2.4,f=t=>[W*(.5+.5*Math.sin(t*Math.PI*7-1.57)),H*(-.02+1.04*t)];if(ruhe.matches){for(let i=0;i<90;i++)wisch(...f(i/90),...f((i+1)/90),r);runs=[]}else demo={t:0,d:1.7,f,r}};
+$('#reihe').onclick=e=>{const b=e.target.closest('[data-i]');if(b){waehl(+b.dataset.i);$('#spiegel').scrollIntoView()}};
+$('#reihe').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target===e.currentTarget){e.preventDefault();e.currentTarget.scrollBy({left:d*$('#reihe figure').offsetWidth,behavior:ruhe.matches?'auto':'smooth'})}};
+if(gl){try{init();const lade=b=>new Promise((o,x)=>{const i=new Image;i.onload=()=>o(i);i.onerror=x;i.src=b.f});
+ lade(B[0]).then(async i=>{imgs[0]=i;mass();ready=true;zeig(0);auftakt();requestAnimationFrame(frame);for(const k of[1,2])lade(B[k]).then(q=>imgs[k]=q,()=>{})}).catch(notfall);
+ new ResizeObserver(()=>ready&&mass()).observe($('#text'));addEventListener('resize',()=>ready&&mass());document.fonts?.ready.then(()=>ready&&mass())}catch(e){console.error(e);notfall()}}else notfall();
+function notfall(){cv.style.display='none';$('#leiste').style.display='none';$('#spiegel').style.background='linear-gradient(90deg,#e2f3f5 45%,#e2f3f500 70%),url(bad-petrol.jpg) center/cover'}
+window.__spiegel={auftakt,waehl,schritt:(n=60)=>{for(let i=0;i<n;i++){last=i*20;frame(i*20+20)}}};
+
+/* ---------- Anfrage ---------- */
+const weg=()=>{const m=$('#s-weg').value==='mail',z=$('#s-ziel');z.type=m?'email':'tel';z.placeholder=m?'E-Mail-Adresse':'Telefonnummer';z.setAttribute('aria-label',z.placeholder);z.autocomplete=m?'email':'tel'};$('#s-weg').onchange=weg;
+$('#form').onsubmit=e=>{e.preventDefault();const v=i=>$('#s-'+i).value.trim(),m=v('weg')==='mail',okN=!!v('name'),okZ=m?/^\S+@\S+\.\S+$/.test(v('ziel')):v('ziel').replace(/\D/g,'').length>5;
+ $('#s-name').setAttribute('aria-invalid',!okN);$('#s-ziel').setAttribute('aria-invalid',!okZ);
+ $('#fehler').textContent=!okN?'Bitte tragen Sie Ihren Namen ein.':!okZ?(m?'Bitte geben Sie eine vollständige E-Mail-Adresse an.':'Bitte geben Sie eine vollständige Telefonnummer an.'):'';if(!okN)return $('#s-name').focus();if(!okZ)return $('#s-ziel').focus();
+ const t=`Guten Tag,\n\nich heiße ${v('name')}${v('ort')?' und wohne in '+v('ort'):''}. Ich möchte ${v('was')}, am liebsten ${v('wann')}. Am wichtigsten ist mir ${v('wichtig')}.${v('mehr')?'\n\n'+v('mehr'):''}\n\nBitte melden Sie sich ${m?'per E-Mail':'telefonisch'} unter ${v('ziel')}.\n\nViele Grüße\n${v('name')}`;
+ $('#aus').textContent=t;$('#ml').href='mailto:bad.design@arcor.de?subject='+encodeURIComponent('Anfrage von '+v('name'))+'&body='+encodeURIComponent(t);$('#form').hidden=true;$('#fertig').hidden=false;$('#fertig').focus()};
+$('#zur').onclick=()=>{$('#form').hidden=false;$('#fertig').hidden=true};
+$('#kop').onclick=async e=>{try{await navigator.clipboard.writeText($('#aus').textContent);e.target.textContent='Kopiert'}catch{getSelection().selectAllChildren($('#aus'));e.target.textContent='Text ist markiert'}};
+/* ---------- Öffnungszeiten in Leonberger Zeit ---------- */
+{const frei=d=>{const j=d.getFullYear(),a=j%19,b=j/100|0,c=j%100,q=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-q-c%4)%7,m=(a+11*q+22*l)/451|0,o=q+l-7*m+114,O=new Date(j,(o/31|0)-1,o%31+1),off=Math.round((new Date(j,d.getMonth(),d.getDate())-O)/864e5);return d.getDay()%6===0||['1.1','6.1','1.5','3.10','1.11','25.12','26.12'].includes(d.getDate()+'.'+(d.getMonth()+1))||[-2,1,39,50,60].includes(off)};
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date).map(x=>[x.type,+x.value])),d=new Date(p.year,p.month-1,p.day),h=p.hour,auf=!frei(d)&&h>=7&&h<17;let n=0;if(frei(d)||h>=17)do{d.setDate(d.getDate()+1);n++}while(frei(d));
+$('#status').textContent=auf?'Heute bis 17 Uhr erreichbar':(n===0?'Heute':n===1?'Morgen':d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}))+' ab 7 Uhr erreichbar';$('#status').classList.toggle('auf',auf)}
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
